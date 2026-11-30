@@ -1,13 +1,13 @@
 // Sample furniture used for this class project.
 const furniture = [
-  { id: 1, name: "Sunday Sofa", category: "Sofa", price: 68900, image: "assets/sofa.jpg" },
-  { id: 2, name: "Lounge Chair", category: "Chair", price: 28900, image: "assets/lounge-chair.jpg" },
-  { id: 3, name: "Wooden Dining Table", category: "Table", price: 42500, image: "assets/table.jpg" },
-  { id: 4, name: "Queen Bed", category: "Bed", price: 74900, image: "assets/bed.jpg" },
-  { id: 5, name: "Dining Chair", category: "Chair", price: 12900, image: "assets/chair.jpg" },
-  { id: 6, name: "Coffee Table", category: "Table", price: 21900, image: "assets/coffee-table.jpg" },
-  { id: 7, name: "Wooden Sideboard", category: "Storage", price: 55900, image: "assets/sideboard.jpg" },
-  { id: 8, name: "Small Sofa", category: "Sofa", price: 51900, image: "assets/loveseat.jpg" }
+  { id: 1, name: "Sofa", category: "Sofa", price: 25000, image: "assets/sofa.jpg" },
+  { id: 2, name: "Lounge Chair", category: "Chair", price: 8500, image: "assets/lounge-chair.jpg" },
+  { id: 3, name: "Dining Table", category: "Table", price: 18000, image: "assets/table.jpg" },
+  { id: 4, name: "Bed", category: "Bed", price: 32000, image: "assets/bed.jpg" },
+  { id: 5, name: "Dining Chair", category: "Chair", price: 4500, image: "assets/chair.jpg" },
+  { id: 6, name: "Coffee Table", category: "Table", price: 6500, image: "assets/coffee-table.jpg" },
+  { id: 7, name: "Wooden Cabinet", category: "Storage", price: 20000, image: "assets/sideboard.jpg" },
+  { id: 8, name: "Small Sofa", category: "Sofa", price: 19000, image: "assets/loveseat.jpg" }
 ];
 
 let cart = [];
