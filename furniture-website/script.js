@@ -1,22 +1,118 @@
-const products=[
- {id:'sofa-01',name:'The Sunday Sofa',category:'sofas',price:68900,description:'Linen blend · warm oat',tag:'Bestseller',image:'assets/sofa.jpg'},
- {id:'chair-01',name:'Forma Lounge Chair',category:'chairs',price:28900,description:'Solid ash · natural finish',tag:'Made to order',image:'assets/lounge-chair.jpg'},
- {id:'table-01',name:'Gathering Table',category:'tables',price:42500,description:'American oak · 4 seater',tag:'New arrival',image:'assets/table.jpg'},
- {id:'bed-01',name:'The Still Bed',category:'beds',price:74900,description:'Solid teak · queen size',tag:'Thoughtful choice',image:'assets/bed.jpg'},
- {id:'chair-02',name:'Everyday Dining Chair',category:'chairs',price:12900,description:'Handwoven cane · set of one',tag:'Hand-finished',image:'assets/chair.jpg'},
- {id:'table-02',name:'Low Tide Coffee Table',category:'tables',price:21900,description:'Smoked oak · rounded edge',tag:'Limited pieces',image:'assets/coffee-table.jpg'},
- {id:'storage-01',name:'Sunday Sideboard',category:'storage',price:55900,description:'Solid wood · quiet storage',tag:'Made to order',image:'assets/sideboard.jpg'},
- {id:'sofa-02',name:'The Nook Loveseat',category:'sofas',price:51900,description:'Textured cotton · sage',tag:'New arrival',image:'assets/loveseat.jpg'}
+// Sample furniture used for this class project.
+const furniture = [
+  { id: 1, name: "Sunday Sofa", category: "Sofa", price: 68900, image: "assets/sofa.jpg" },
+  { id: 2, name: "Lounge Chair", category: "Chair", price: 28900, image: "assets/lounge-chair.jpg" },
+  { id: 3, name: "Wooden Dining Table", category: "Table", price: 42500, image: "assets/table.jpg" },
+  { id: 4, name: "Queen Bed", category: "Bed", price: 74900, image: "assets/bed.jpg" },
+  { id: 5, name: "Dining Chair", category: "Chair", price: 12900, image: "assets/chair.jpg" },
+  { id: 6, name: "Coffee Table", category: "Table", price: 21900, image: "assets/coffee-table.jpg" },
+  { id: 7, name: "Wooden Sideboard", category: "Storage", price: 55900, image: "assets/sideboard.jpg" },
+  { id: 8, name: "Small Sofa", category: "Sofa", price: 51900, image: "assets/loveseat.jpg" }
 ];
-const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
-const imageUrl=(path)=>path;
-const grid=document.querySelector('#product-grid'),search=document.querySelector('#search-input'),category=document.querySelector('#category-filter'),sort=document.querySelector('#sort-filter');
-let cart;try{cart=JSON.parse(localStorage.getItem('aurel-demo-cart')||'[]');if(!Array.isArray(cart))cart=[];cart=cart.filter(x=>products.some(p=>p.id===x.id)&&Number.isInteger(x.qty)&&x.qty>0);}catch{cart=[];}
-function renderProducts(){let items=products.filter(p=>(category.value==='all'||p.category===category.value)&&(`${p.name} ${p.description} ${p.category}`.toLowerCase().includes(search.value.trim().toLowerCase())));if(sort.value==='low')items.sort((a,b)=>a.price-b.price);if(sort.value==='high')items.sort((a,b)=>b.price-a.price);grid.innerHTML=items.map(p=>`<article class="product-card"><div class="product-image"><img src="${imageUrl(p.image)}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag}</span><button class="add-button" data-add="${p.id}">Add to bag&nbsp; +</button></div><div class="product-meta"><h3>${p.name}</h3><span>${money(p.price)}</span></div><p class="product-description">${p.description}</p></article>`).join('');document.querySelector('#empty-state').hidden=items.length>0;grid.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>addToCart(b.dataset.add)));}
-function saveCart(){localStorage.setItem('aurel-demo-cart',JSON.stringify(cart));renderCart();}
-function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});saveCart();toast('A good choice. Added to your bag.');}
-function renderCart(){let count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);document.querySelector('.cart-count').textContent=count;document.querySelector('.drawer-count').textContent=`(${count})`;document.querySelector('.cart-subtotal').textContent=money(total);document.querySelector('.cart-empty').hidden=cart.length>0;document.querySelector('.cart-items').innerHTML=cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<article class="cart-line"><img src="${imageUrl(p.image,220)}" alt=""><div><h3>${p.name}</h3><p>${money(p.price)}</p><div class="quantity-controls"><button data-qty="-1" data-id="${p.id}" aria-label="Decrease ${p.name} quantity">−</button><span>${x.qty}</span><button data-qty="1" data-id="${p.id}" aria-label="Increase ${p.name} quantity">+</button><button class="remove-item" data-remove="${p.id}">Remove</button></div></div><strong>${money(p.price*x.qty)}</strong></article>`}).join('');document.querySelectorAll('[data-qty]').forEach(b=>b.addEventListener('click',()=>{let x=cart.find(i=>i.id===b.dataset.id);x.qty+=Number(b.dataset.qty);if(x.qty<1)cart=cart.filter(i=>i!==x);saveCart()}));document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{cart=cart.filter(i=>i.id!==b.dataset.remove);saveCart()}));}
-function setCartOpen(open){document.querySelector('.cart-drawer').classList.toggle('open',open);document.querySelector('.cart-drawer').setAttribute('aria-hidden',String(!open));document.querySelector('.overlay').hidden=!open;document.body.style.overflow=open?'hidden':'';if(open)document.querySelector('.close-cart').focus();}
-let toastTimer;function toast(text){let el=document.querySelector('.toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-search.addEventListener('input',renderProducts);category.addEventListener('change',renderProducts);sort.addEventListener('change',renderProducts);document.querySelector('.cart-button').addEventListener('click',()=>setCartOpen(true));document.querySelector('.close-cart').addEventListener('click',()=>setCartOpen(false));document.querySelector('.overlay').addEventListener('click',()=>setCartOpen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')setCartOpen(false)});document.querySelector('.search-jump').addEventListener('click',()=>{document.querySelector('#collection').scrollIntoView();search.focus()});document.querySelector('.checkout-button').addEventListener('click',()=>toast('This is a student demo; checkout is not connected.'));document.querySelector('#newsletter-form').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#newsletter-message').textContent='Thank you — newsletter signup is a demo and was not sent.';e.target.reset()});document.querySelector('.menu-toggle').addEventListener('click',e=>{let nav=document.querySelector('.main-nav'),open=nav.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(open))});document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.main-nav').classList.remove('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false')}));
-renderProducts();renderCart();
+
+let cart = [];
+
+// Show the furniture cards on the page.
+function showFurniture() {
+  const searchText = document.getElementById("search").value.toLowerCase();
+  const chosenCategory = document.getElementById("category").value;
+  const sortOrder = document.getElementById("sort").value;
+
+  let itemsToShow = furniture.filter(function (item) {
+    const matchesSearch = item.name.toLowerCase().includes(searchText);
+    const matchesCategory = chosenCategory === "all" || item.category === chosenCategory;
+    return matchesSearch && matchesCategory;
+  });
+
+  if (sortOrder === "low") {
+    itemsToShow.sort(function (a, b) { return a.price - b.price; });
+  } else if (sortOrder === "high") {
+    itemsToShow.sort(function (a, b) { return b.price - a.price; });
+  }
+
+  const productList = document.getElementById("product-list");
+  productList.innerHTML = "";
+
+  itemsToShow.forEach(function (item) {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <img src="${item.image}" alt="${item.name}">
+      <div class="product-info">
+        <h3>${item.name}</h3>
+        <p>Category: ${item.category}</p>
+        <p>Price: ₹${item.price.toLocaleString("en-IN")}</p>
+        <button onclick="addToCart(${item.id})">Add to Cart</button>
+      </div>`;
+    productList.appendChild(card);
+  });
+
+  document.getElementById("no-results").hidden = itemsToShow.length !== 0;
+}
+
+// Add one item to the shopping cart.
+function addToCart(itemId) {
+  const foundItem = furniture.find(function (item) { return item.id === itemId; });
+  const cartItem = cart.find(function (item) { return item.id === itemId; });
+
+  if (cartItem) {
+    cartItem.quantity = cartItem.quantity + 1;
+  } else {
+    cart.push({ id: foundItem.id, name: foundItem.name, price: foundItem.price, quantity: 1 });
+  }
+
+  updateCart();
+}
+
+// Update the cart panel, item count and total price.
+function updateCart() {
+  const cartItems = document.getElementById("cart-items");
+  cartItems.innerHTML = "";
+  let totalPrice = 0;
+  let itemCount = 0;
+
+  cart.forEach(function (item) {
+    totalPrice = totalPrice + item.price * item.quantity;
+    itemCount = itemCount + item.quantity;
+
+    const row = document.createElement("div");
+    row.className = "cart-row";
+    row.innerHTML = `<span>${item.name} × ${item.quantity}</span>
+      <span>₹${(item.price * item.quantity).toLocaleString("en-IN")}</span>
+      <button onclick="removeFromCart(${item.id})">Remove</button>`;
+    cartItems.appendChild(row);
+  });
+
+  document.getElementById("cart-count").textContent = itemCount;
+  document.getElementById("cart-total").textContent = "₹" + totalPrice.toLocaleString("en-IN");
+}
+
+// Remove an item from the cart.
+function removeFromCart(itemId) {
+  cart = cart.filter(function (item) { return item.id !== itemId; });
+  updateCart();
+}
+
+// Connect the form controls to the product list.
+document.getElementById("search").addEventListener("input", showFurniture);
+document.getElementById("category").addEventListener("change", showFurniture);
+document.getElementById("sort").addEventListener("change", showFurniture);
+
+// Open and close the shopping cart.
+document.getElementById("show-cart").addEventListener("click", function () {
+  document.getElementById("cart-panel").hidden = false;
+});
+document.getElementById("close-cart").addEventListener("click", function () {
+  document.getElementById("cart-panel").hidden = true;
+});
+
+// Show a demo message when the contact form is submitted.
+document.getElementById("contact-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  document.getElementById("form-message").textContent = "Thank you! Your demo message is ready.";
+  this.reset();
+});
+
+// Display the products when the page first opens.
+showFurniture();
+updateCart();
