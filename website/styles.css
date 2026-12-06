@@ -10,6 +10,10 @@ body {
   line-height: 1.6;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 header {
   background-color: #52634d;
   color: white;
@@ -52,6 +56,11 @@ button:hover, .shop-link:hover {
   background-color: #3e4a3a;
 }
 
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #bf7d34;
+  outline-offset: 2px;
+}
+
 header button {
   background-color: white;
   color: #384532;
@@ -79,6 +88,10 @@ header button {
   max-height: 350px;
   object-fit: cover;
   border-radius: 5px;
+}
+
+.welcome img, .about-section img, .product-card img {
+  background-color: #e2e2dc;
 }
 
 .shop-link {
@@ -269,4 +282,8 @@ footer p {
     justify-content: flex-start;
     gap: 10px 16px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

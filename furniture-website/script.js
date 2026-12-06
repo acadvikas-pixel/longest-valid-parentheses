@@ -31,13 +31,16 @@ function showFurniture() {
   }
 
   const productList = document.getElementById("product-list");
+  document.getElementById("no-results").textContent = searchText
+    ? "No furniture matched your search. Try another word."
+    : "No products in this category yet. Choose another category.";
   productList.innerHTML = "";
 
   itemsToShow.forEach(function (item) {
     const card = document.createElement("div");
     card.className = "product-card";
     card.innerHTML = `
-      <img src="${item.image}" alt="${item.name}">
+      <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src='assets/sofa.jpg'">
       <div class="product-info">
         <h3>${item.name}</h3>
         <p>Category: ${item.category}</p>
@@ -109,7 +112,7 @@ document.getElementById("close-cart").addEventListener("click", function () {
 // Show a demo message when the contact form is submitted.
 document.getElementById("contact-form").addEventListener("submit", function (event) {
   event.preventDefault();
-  document.getElementById("form-message").textContent = "Thank you! Your demo message is ready.";
+  document.getElementById("form-message").textContent = "Thank you, " + document.getElementById("name").value + "! This is a demo; your message was not sent.";
   this.reset();
 });
 
