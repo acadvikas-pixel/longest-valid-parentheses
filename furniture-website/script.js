@@ -1,13 +1,13 @@
 // Sample furniture used for this class project.
 const furniture = [
-  { id: 1, name: "Sofa", category: "Sofa", price: 25000, image: "assets/sofa.jpg" },
-  { id: 2, name: "Lounge Chair", category: "Chair", price: 8500, image: "assets/lounge-chair.jpg" },
-  { id: 3, name: "Dining Table", category: "Table", price: 18000, image: "assets/table.jpg" },
-  { id: 4, name: "Bed", category: "Bed", price: 32000, image: "assets/bed.jpg" },
-  { id: 5, name: "Dining Chair", category: "Chair", price: 4500, image: "assets/chair.jpg" },
-  { id: 6, name: "Coffee Table", category: "Table", price: 6500, image: "assets/coffee-table.jpg" },
-  { id: 7, name: "Wooden Cabinet", category: "Storage", price: 20000, image: "assets/sideboard.jpg" },
-  { id: 8, name: "Small Sofa", category: "Sofa", price: 19000, image: "assets/loveseat.jpg" }
+  { id: 1, name: "Sofa", category: "Sofa", price: 25000, image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80" },
+  { id: 2, name: "Lounge Chair", category: "Chair", price: 8500, image: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=700&q=80" },
+  { id: 3, name: "Dining Table", category: "Table", price: 18000, image: "https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=700&q=80" },
+  { id: 4, name: "Bed", category: "Bed", price: 32000, image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80" },
+  { id: 5, name: "Dining Chair", category: "Chair", price: 4500, image: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=700&q=80" },
+  { id: 6, name: "Coffee Table", category: "Table", price: 6500, image: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=700&q=80" },
+  { id: 7, name: "Wooden Cabinet", category: "Storage", price: 20000, image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=700&q=80" },
+  { id: 8, name: "Small Sofa", category: "Sofa", price: 19000, image: "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=700&q=80" }
 ];
 
 let cart = [];
